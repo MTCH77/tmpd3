@@ -1,0 +1,99 @@
+INFO 04-10 15:07:19 [__init__.py:239] Automatically detected platform cuda.
+current stop list: None
+Random seed set as 0
+current eval model: /lamda12/matc/models/Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28
+use n = 1, generation epoch is: 1
+available_gpus: ['2', '3']
+<|im_start|>system
+Please reason step by step, and put your final answer within \boxed{}.<|im_end|>
+<|im_start|>user
+Convert the point $(0,3)$ in rectangular coordinates to polar coordinates.  Enter your answer in the form $(r,\theta),$ where $r > 0$ and $0 \le \theta < 2 \pi.$<|im_end|>
+<|im_start|>assistant
+
+INFO 04-10 15:07:38 [config.py:600] This model supports multiple tasks: {'embed', 'generate', 'classify', 'score', 'reward'}. Defaulting to 'generate'.
+INFO 04-10 15:07:44 [config.py:1600] Defaulting to use mp for distributed inference
+INFO 04-10 15:07:44 [config.py:1780] Chunked prefill is enabled with max_num_batched_tokens=8192.
+INFO 04-10 15:07:46 [core.py:61] Initializing a V1 LLM engine (v0.8.3) with config: model='/lamda12/matc/models/Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28', speculative_config=None, tokenizer='/lamda12/matc/models/Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=32768, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=2, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='xgrammar', reasoning_backend=None), observability_config=ObservabilityConfig(show_hidden_metrics=False, otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=None, served_model_name=/lamda12/matc/models/Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=True, chunked_prefill_enabled=True, use_async_output_proc=True, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"level":3,"custom_ops":["none"],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output"],"use_inductor":true,"compile_sizes":[],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"max_capture_size":512}
+WARNING 04-10 15:07:46 [multiproc_worker_utils.py:306] Reducing Torch parallelism from 32 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+INFO 04-10 15:07:46 [shm_broadcast.py:264] vLLM message queue communication handle: Handle(local_reader_ranks=[0, 1], buffer_handle=(2, 10485760, 10, 'psm_9e8b8fb3'), local_subscribe_addr='ipc:///tmp/5d9bdd73-f9a8-4167-a260-10cc358ec95f', remote_subscribe_addr=None, remote_addr_ipv6=False)
+WARNING 04-10 15:07:49 [utils.py:2413] Methods determine_num_available_blocks,device_config,get_cache_block_size_bytes,initialize_cache not implemented in <vllm.v1.worker.gpu_worker.Worker object at 0x7f9b6fc2bc50>
+[1;36m(VllmWorker rank=0 pid=3436858)[0;0m INFO 04-10 15:07:50 [shm_broadcast.py:264] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_86bfbf9a'), local_subscribe_addr='ipc:///tmp/835f0ef5-f5c0-4a14-be8f-e333ec8187f5', remote_subscribe_addr=None, remote_addr_ipv6=False)
+WARNING 04-10 15:07:53 [utils.py:2413] Methods determine_num_available_blocks,device_config,get_cache_block_size_bytes,initialize_cache not implemented in <vllm.v1.worker.gpu_worker.Worker object at 0x7f9b6f95eab0>
+[1;36m(VllmWorker rank=1 pid=3436877)[0;0m INFO 04-10 15:07:53 [shm_broadcast.py:264] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_2fba46c2'), local_subscribe_addr='ipc:///tmp/170ac177-b0de-4ace-8e97-fe3229b0166e', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[1;36m(VllmWorker rank=1 pid=3436877)[0;0m INFO 04-10 15:08:13 [utils.py:990] Found nccl from library libnccl.so.2
+[1;36m(VllmWorker rank=1 pid=3436877)[0;0m INFO 04-10 15:08:13 [pynccl.py:69] vLLM is using nccl==2.21.5
+[1;36m(VllmWorker rank=0 pid=3436858)[0;0m INFO 04-10 15:08:13 [utils.py:990] Found nccl from library libnccl.so.2
+[1;36m(VllmWorker rank=0 pid=3436858)[0;0m INFO 04-10 15:08:13 [pynccl.py:69] vLLM is using nccl==2.21.5
+[1;36m(VllmWorker rank=0 pid=3436858)[0;0m INFO 04-10 15:08:21 [custom_all_reduce_utils.py:206] generating GPU P2P access cache in /lamda12/matc/.cache/vllm/gpu_p2p_access_cache_for_2,3.json
+[1;36m(VllmWorker rank=0 pid=3436858)[0;0m INFO 04-10 15:09:15 [custom_all_reduce_utils.py:244] reading GPU P2P access cache from /lamda12/matc/.cache/vllm/gpu_p2p_access_cache_for_2,3.json
+[1;36m(VllmWorker rank=1 pid=3436877)[0;0m INFO 04-10 15:09:15 [custom_all_reduce_utils.py:244] reading GPU P2P access cache from /lamda12/matc/.cache/vllm/gpu_p2p_access_cache_for_2,3.json
+[1;36m(VllmWorker rank=0 pid=3436858)[0;0m INFO 04-10 15:09:16 [shm_broadcast.py:264] vLLM message queue communication handle: Handle(local_reader_ranks=[1], buffer_handle=(1, 4194304, 6, 'psm_586ef99c'), local_subscribe_addr='ipc:///tmp/654469b9-1c80-4c7a-af7f-dee9ea0e4297', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[1;36m(VllmWorker rank=0 pid=3436858)[0;0m INFO 04-10 15:09:16 [parallel_state.py:957] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, TP rank 0
+[1;36m(VllmWorker rank=0 pid=3436858)[0;0m INFO 04-10 15:09:16 [cuda.py:221] Using Flash Attention backend on V1 engine.
+[1;36m(VllmWorker rank=1 pid=3436877)[0;0m INFO 04-10 15:09:16 [parallel_state.py:957] rank 1 in world size 2 is assigned as DP rank 0, PP rank 0, TP rank 1
+[1;36m(VllmWorker rank=1 pid=3436877)[0;0m INFO 04-10 15:09:16 [cuda.py:221] Using Flash Attention backend on V1 engine.
+[1;36m(VllmWorker rank=1 pid=3436877)[0;0m INFO 04-10 15:09:17 [gpu_model_runner.py:1258] Starting to load model /lamda12/matc/models/Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28...
+[1;36m(VllmWorker rank=0 pid=3436858)[0;0m INFO 04-10 15:09:17 [gpu_model_runner.py:1258] Starting to load model /lamda12/matc/models/Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28...
+[1;36m(VllmWorker rank=1 pid=3436877)[0;0m WARNING 04-10 15:09:23 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+[1;36m(VllmWorker rank=0 pid=3436858)[0;0m WARNING 04-10 15:09:24 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+[1;36m(VllmWorker rank=0 pid=3436858)[0;0m INFO 04-10 15:10:05 [loader.py:447] Loading weights took 41.27 seconds
+[1;36m(VllmWorker rank=1 pid=3436877)[0;0m INFO 04-10 15:10:05 [loader.py:447] Loading weights took 41.75 seconds
+[1;36m(VllmWorker rank=0 pid=3436858)[0;0m INFO 04-10 15:10:05 [gpu_model_runner.py:1273] Model loading took 7.1217 GiB and 48.390058 seconds
+[1;36m(VllmWorker rank=1 pid=3436877)[0;0m INFO 04-10 15:10:05 [gpu_model_runner.py:1273] Model loading took 7.1217 GiB and 48.407137 seconds
+[1;36m(VllmWorker rank=0 pid=3436858)[0;0m INFO 04-10 15:10:14 [backends.py:416] Using cache directory: /lamda12/matc/.cache/vllm/torch_compile_cache/0f1350192f/rank_0_0 for vLLM's torch.compile
+[1;36m(VllmWorker rank=0 pid=3436858)[0;0m INFO 04-10 15:10:14 [backends.py:426] Dynamo bytecode transform time: 8.28 s
+[1;36m(VllmWorker rank=1 pid=3436877)[0;0m INFO 04-10 15:10:14 [backends.py:416] Using cache directory: /lamda12/matc/.cache/vllm/torch_compile_cache/0f1350192f/rank_1_0 for vLLM's torch.compile
+[1;36m(VllmWorker rank=1 pid=3436877)[0;0m INFO 04-10 15:10:14 [backends.py:426] Dynamo bytecode transform time: 8.31 s
+[1;36m(VllmWorker rank=0 pid=3436858)[0;0m INFO 04-10 15:10:22 [backends.py:132] Cache the graph of shape None for later use
+[1;36m(VllmWorker rank=1 pid=3436877)[0;0m INFO 04-10 15:10:23 [backends.py:132] Cache the graph of shape None for later use
+[1;36m(VllmWorker rank=1 pid=3436877)[0;0m INFO 04-10 15:11:24 [backends.py:144] Compiling a graph for general shape takes 69.55 s
+[1;36m(VllmWorker rank=0 pid=3436858)[0;0m INFO 04-10 15:11:31 [backends.py:144] Compiling a graph for general shape takes 76.55 s
+[1;36m(VllmWorker rank=1 pid=3436877)[0;0m INFO 04-10 15:11:50 [monitor.py:33] torch.compile takes 77.85 s in total
+[1;36m(VllmWorker rank=0 pid=3436858)[0;0m INFO 04-10 15:11:50 [monitor.py:33] torch.compile takes 84.83 s in total
+INFO 04-10 15:11:58 [kv_cache_utils.py:578] GPU KV cache size: 2,162,576 tokens
+INFO 04-10 15:11:58 [kv_cache_utils.py:581] Maximum concurrency for 32,768 tokens per request: 66.00x
+INFO 04-10 15:11:58 [kv_cache_utils.py:578] GPU KV cache size: 2,162,576 tokens
+INFO 04-10 15:11:58 [kv_cache_utils.py:581] Maximum concurrency for 32,768 tokens per request: 66.00x
+[1;36m(VllmWorker rank=1 pid=3436877)[0;0m INFO 04-10 15:14:58 [custom_all_reduce.py:195] Registering 3819 cuda graph addresses
+[1;36m(VllmWorker rank=0 pid=3436858)[0;0m INFO 04-10 15:14:58 [custom_all_reduce.py:195] Registering 3819 cuda graph addresses
+[1;36m(VllmWorker rank=0 pid=3436858)[0;0m INFO 04-10 15:14:59 [gpu_model_runner.py:1608] Graph capturing finished in 180 secs, took 1.64 GiB
+[1;36m(VllmWorker rank=1 pid=3436877)[0;0m INFO 04-10 15:14:59 [gpu_model_runner.py:1608] Graph capturing finished in 180 secs, took 1.64 GiB
+INFO 04-10 15:15:00 [core.py:162] init engine (profile, create kv cache, warmup model) took 294.45 seconds
+llm generate done
+500
+correct cnt / total cnt: 382/500
+Acc: 0.7640
+Pass@1: 382/500 = 0.7640
+INFO 04-10 15:21:21 [__init__.py:239] Automatically detected platform cuda.
+current stop list: None
+Random seed set as 0
+current eval model: /lamda12/matc/models/Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28
+use n = 1, generation epoch is: 1
+INFO 04-10 15:21:33 [__init__.py:239] Automatically detected platform cuda.
+current stop list: None
+Random seed set as 0
+current eval model: /lamda12/matc/models/Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28
+use n = 1, generation epoch is: 1
+INFO 04-10 15:21:47 [__init__.py:239] Automatically detected platform cuda.
+current stop list: None
+Random seed set as 0
+current eval model: /lamda12/matc/models/Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28
+use n = 1, generation epoch is: 1
+INFO 04-10 15:21:59 [__init__.py:239] Automatically detected platform cuda.
+current stop list: None
+Random seed set as 0
+current eval model: /lamda12/matc/models/Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28
+use n = 1, generation epoch is: 1
+INFO 04-10 15:22:10 [__init__.py:239] Automatically detected platform cuda.
+current stop list: None
+Random seed set as 0
+current eval model: /lamda12/matc/models/Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28
+use n = 1, generation epoch is: 1
+INFO 04-10 15:22:22 [__init__.py:239] Automatically detected platform cuda.
+INFO 04-10 15:22:35 [__init__.py:239] Automatically detected platform cuda.
+INFO 04-10 15:22:47 [__init__.py:239] Automatically detected platform cuda.
+INFO 04-10 15:22:58 [__init__.py:239] Automatically detected platform cuda.
+current stop list: None
+Random seed set as 0
+current eval model: /lamda12/matc/models/Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28
+use n = 1, generation epoch is: 1
